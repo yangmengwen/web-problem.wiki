@@ -25,3 +25,20 @@ Welcome to the web-problem wiki!
    }
 </script>
 ```
+> 在iOS手机上打开h5页面，长按图片无法调出保存图片的功能：长按总是出现复制文字的框
+1.在css中设置{user-select:none;-webkit-user-select:none}
+> 在iOS手机上input无法获取焦点：
+1. 在css中设置{user-select:text;-webkit-user-select:text}
+> 在iOS手机上input失去焦点后页面点击事件失效，吊起键盘输入后页面fixed或absolute定位的元素位置发生变化导致事件失效
+1.给input添加onblur事件
+```
+<input @blur="reverPos"></input>
+methods(){
+    revertPos() {
+         window.scrollTo(0,document.body.scrollTop)
+    }
+}
+```
+2.保持页面元素在可视范围内,解决方法参考文章[如何做一个”听话“的input](https://mp.weixin.qq.com/s/sqELdioXlhnAJ-sHrqEuPw)
+
+
